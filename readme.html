@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>readme.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%F0%9F%93%9A-laboratorio-%C3%ADndices-y-restricciones-en-oracle-database">📚 Laboratorio: Índices y Restricciones en Oracle Database</h1>
+<p><strong>Asignatura:</strong> Bases de Datos<br>
+<strong>Tema:</strong> Índices, Restricciones y Transacciones en Oracle 11g<br>
+<strong>Esquema:</strong> HR (Human Resources)<br>
+<strong>Herramienta:</strong> Oracle SQL Developer<br>
+<strong>Fecha:</strong> Noviembre 2025</p>
+<hr>
+<h2 id="%F0%9F%93%8B-tabla-de-contenidos">📋 Tabla de Contenidos</h2>
+<ol>
+<li><a href="#-descripci%C3%B3n-general">Descripción General</a></li>
+<li><a href="#-objetivos">Objetivos</a></li>
+<li><a href="#-requisitos-previos">Requisitos Previos</a></li>
+<li><a href="#-estructura-del-proyecto">Estructura del Proyecto</a></li>
+<li><a href="#-actividades-realizadas">Actividades Realizadas</a></li>
+<li><a href="#-resultados-obtenidos">Resultados Obtenidos</a></li>
+<li><a href="#-conclusiones-clave">Conclusiones Clave</a></li>
+<li><a href="#-c%C3%B3mo-ejecutar">Cómo Ejecutar</a></li>
+<li><a href="#-referencias">Referencias</a></li>
+</ol>
+<hr>
+<h2 id="%F0%9F%8E%AF-descripci%C3%B3n-general">🎯 Descripción General</h2>
+<p>Este laboratorio explora los mecanismos fundamentales de integridad, indexación y control transaccional en Oracle Database 11g. A través del esquema HR (Human Resources), se realizaron operaciones avanzadas de manipulación de restricciones, análisis de índices y gestión de transacciones bajo el modelo ACID.</p>
+<h3 id="conceptos-abordados">Conceptos Abordados</h3>
+<ul>
+<li>✅ Índices en bases de datos relacionales</li>
+<li>✅ Restricciones de integridad (PK, FK, CHECK, UNIQUE)</li>
+<li>✅ Desactivación y reactivación de constraints con CASCADE</li>
+<li>✅ Transacciones y modelo ACID</li>
+<li>✅ Bloques PL/SQL con manejo de excepciones</li>
+<li>✅ Archivos REDO LOG y recuperación ante fallos</li>
+<li>✅ Modos ARCHIVELOG vs NOARCHIVELOG</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8E%AF-objetivos">🎯 Objetivos</h2>
+<h3 id="objetivo-general">Objetivo General</h3>
+<p>Comprender y manipular los mecanismos de control de integridad, indexación y transacciones en Oracle Database mediante ejercicios prácticos sobre el esquema HR.</p>
+<h3 id="objetivos-espec%C3%ADficos">Objetivos Específicos</h3>
+<ol>
+<li><strong>Analizar índices:</strong> Identificar y comprender los índices existentes en las tablas EMPLOYEES y DEPARTMENTS</li>
+<li><strong>Gestionar restricciones:</strong> Desactivar y reactivar restricciones de integridad utilizando ALTER TABLE</li>
+<li><strong>Validar integridad:</strong> Insertar datos inválidos y documentar el comportamiento de Oracle</li>
+<li><strong>Controlar transacciones:</strong> Implementar COMMIT, ROLLBACK y SAVEPOINT en bloques PL/SQL</li>
+<li><strong>Explorar arquitectura:</strong> Comprender el funcionamiento de archivos REDO LOG y modos de archivado</li>
+</ol>
+<hr>
+<h2 id="%F0%9F%93%A6-requisitos-previos">📦 Requisitos Previos</h2>
+<h3 id="software-necesario">Software Necesario</h3>
+<ul>
+<li>Oracle Database 11g (o superior)</li>
+<li>Oracle SQL Developer</li>
+<li>Esquema HR instalado y desbloqueado</li>
+</ul>
+<h3 id="conocimientos-requeridos">Conocimientos Requeridos</h3>
+<ul>
+<li>SQL básico (SELECT, INSERT, UPDATE, DELETE)</li>
+<li>DDL (CREATE, ALTER, DROP)</li>
+<li>Conceptos de claves primarias y foráneas</li>
+<li>Fundamentos de PL/SQL</li>
+</ul>
+<h3 id="configuraci%C3%B3n-inicial">Configuración Inicial</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Conectarse como usuario HR</span>
+Usuario: hr
+Contraseña: hr (o la configurada en tu instalación)
+Host: localhost
+Puerto: 1521
+SID: XE (u ORCL según tu instalación)
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%81-estructura-del-proyecto">📁 Estructura del Proyecto</h2>
+<pre class="hljs"><code><div>oracle-constraints-lab/
+│
+├── README.md                          # Este archivo
+├── scripts/
+│   ├── 01_consulta_indices.sql       # Consultas de índices
+│   ├── 02_consulta_restricciones.sql # Consultas de constraints
+│   ├── 03_desactivar_restricciones.sql
+│   ├── 04_insertar_datos_invalidos.sql
+│   ├── 05_reactivar_restricciones.sql
+│   ├── 06_transacciones_departments2.sql
+│   ├── 07_bloque_plsql_transaccion.sql
+│   ├── 08_ejemplos_rollback.sql
+│   └── 09_consultas_redo.sql
+│
+├── documentacion/
+│   ├── manual_completo.pdf           # Documentación completa
+│   ├── capturas/                     # Screenshots de resultados
+│   └── diagramas/                    # Diagramas explicativos
+│
+└── resultados/
+    ├── indices_employees.txt         # Resultados de consultas
+    ├── restricciones_departments.txt
+    └── logs_transacciones.txt
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%94%A7-actividades-realizadas">🔧 Actividades Realizadas</h2>
+<h3 id="parte-1-consulta-de-%C3%ADndices-%E2%9C%85">Parte 1: Consulta de Índices ✅</h3>
+<p><strong>Objetivo:</strong> Identificar los índices en EMPLOYEES y DEPARTMENTS</p>
+<p><strong>Consultas ejecutadas:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Ver índices de EMPLOYEES</span>
+<span class="hljs-keyword">SELECT</span> index_name, index_type, uniqueness, <span class="hljs-keyword">status</span>
+<span class="hljs-keyword">FROM</span> user_indexes
+<span class="hljs-keyword">WHERE</span> table_name = <span class="hljs-string">'EMPLOYEES'</span>;
+
+<span class="hljs-comment">-- Ver columnas indexadas</span>
+<span class="hljs-keyword">SELECT</span> ic.index_name, ic.column_name, i.uniqueness
+<span class="hljs-keyword">FROM</span> user_ind_columns ic
+<span class="hljs-keyword">JOIN</span> user_indexes i <span class="hljs-keyword">ON</span> ic.index_name = i.index_name
+<span class="hljs-keyword">WHERE</span> ic.table_name = <span class="hljs-string">'EMPLOYEES'</span>;
+</div></code></pre>
+<p><strong>Resultados:</strong></p>
+<ul>
+<li>EMPLOYEES: 6 índices (1 PK, 1 UK, 4 no únicos)</li>
+<li>DEPARTMENTS: 2 índices (1 PK, 1 no único)</li>
+</ul>
+<hr>
+<h3 id="parte-2-consulta-de-restricciones-%E2%9C%85">Parte 2: Consulta de Restricciones ✅</h3>
+<p><strong>Objetivo:</strong> Analizar las restricciones de integridad</p>
+<p><strong>Consultas ejecutadas:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">SELECT</span> constraint_name, constraint_type, <span class="hljs-keyword">status</span>, validated
+<span class="hljs-keyword">FROM</span> user_constraints
+<span class="hljs-keyword">WHERE</span> table_name = <span class="hljs-string">'EMPLOYEES'</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> constraint_type;
+</div></code></pre>
+<p><strong>Resultados:</strong></p>
+<ul>
+<li>EMPLOYEES: 10 restricciones (1 PK, 3 FK, 5 CHECK, 1 UNIQUE)</li>
+<li>DEPARTMENTS: 4 restricciones (1 PK, 2 FK, 1 CHECK)</li>
+</ul>
+<hr>
+<h3 id="parte-3-desactivaci%C3%B3n-de-restricciones-%E2%9C%85">Parte 3: Desactivación de Restricciones ✅</h3>
+<p><strong>Objetivo:</strong> Desactivar restricciones temporalmente</p>
+<p><strong>Comandos clave:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Error inicial sin CASCADE</span>
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> EMPLOYEES <span class="hljs-keyword">DISABLE</span> <span class="hljs-keyword">CONSTRAINT</span> EMP_EMP_ID_PK;
+<span class="hljs-comment">-- ORA-02297: no se puede desactivar - existen dependencias</span>
+
+<span class="hljs-comment">-- Solución correcta con CASCADE</span>
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> EMPLOYEES <span class="hljs-keyword">DISABLE</span> <span class="hljs-keyword">CONSTRAINT</span> EMP_EMP_ID_PK <span class="hljs-keyword">CASCADE</span>;
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> DEPARTMENTS <span class="hljs-keyword">DISABLE</span> <span class="hljs-keyword">CONSTRAINT</span> DEPT_ID_PK <span class="hljs-keyword">CASCADE</span>;
+</div></code></pre>
+<p><strong>Aprendizaje:</strong> CASCADE es necesario para PKs con FKs dependientes</p>
+<hr>
+<h3 id="parte-4-inserci%C3%B3n-de-datos-inv%C3%A1lidos-%E2%9C%85">Parte 4: Inserción de Datos Inválidos ✅</h3>
+<p><strong>Objetivo:</strong> Demostrar que Oracle acepta datos inválidos con constraints desactivadas</p>
+<p><strong>Datos insertados:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Violación FK: DEPARTMENT_ID inexistente</span>
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> EMPLOYEES <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">99002</span>, <span class="hljs-string">'María'</span>, <span class="hljs-string">'García'</span>, <span class="hljs-string">'MGARCIA'</span>,
+    <span class="hljs-string">'555.987.6543'</span>, <span class="hljs-keyword">SYSDATE</span>, <span class="hljs-string">'IT_PROG'</span>, <span class="hljs-number">7000</span>, <span class="hljs-number">9999</span>, <span class="hljs-literal">NULL</span>);
+
+<span class="hljs-comment">-- Violación CHECK: Salario negativo</span>
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> EMPLOYEES <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">99003</span>, <span class="hljs-string">'Carlos'</span>, <span class="hljs-string">'López'</span>, <span class="hljs-string">'CLOPEZ'</span>,
+    <span class="hljs-string">'555.111.2222'</span>, <span class="hljs-keyword">SYSDATE</span>, <span class="hljs-string">'IT_PROG'</span>, <span class="hljs-number">-5000</span>, <span class="hljs-literal">NULL</span>, <span class="hljs-literal">NULL</span>);
+</div></code></pre>
+<p><strong>Resultado:</strong> ✅ Todas las inserciones aceptadas (4 filas insertadas)</p>
+<hr>
+<h3 id="parte-5-reactivaci%C3%B3n-de-restricciones-%E2%9C%85">Parte 5: Reactivación de Restricciones ✅</h3>
+<p><strong>Objetivo:</strong> Reactivar constraints y manejar conflictos</p>
+<p><strong>Proceso:</strong></p>
+<ol>
+<li>Intentar reactivar → <strong>Error ORA-02293</strong> (datos inválidos)</li>
+<li>Limpiar datos inválidos → <code>DELETE</code> de registros problemáticos</li>
+<li>Reactivar en orden correcto → PKs primero, luego FKs</li>
+<li>Verificar estado → Todas ENABLED</li>
+</ol>
+<p><strong>Comandos:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Limpiar datos inválidos</span>
+<span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> EMPLOYEES <span class="hljs-keyword">WHERE</span> EMPLOYEE_ID &gt;= <span class="hljs-number">99001</span>;
+<span class="hljs-keyword">COMMIT</span>;
+
+<span class="hljs-comment">-- Reactivar restricciones</span>
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> DEPARTMENTS <span class="hljs-keyword">ENABLE</span> <span class="hljs-keyword">CONSTRAINT</span> DEPT_ID_PK;
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> EMPLOYEES <span class="hljs-keyword">ENABLE</span> <span class="hljs-keyword">CONSTRAINT</span> EMP_EMP_ID_PK;
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> EMPLOYEES <span class="hljs-keyword">ENABLE</span> <span class="hljs-keyword">CONSTRAINT</span> EMP_DEPT_FK;
+</div></code></pre>
+<hr>
+<h3 id="parte-6-transacciones-y-rollback-autom%C3%A1tico-%E2%9C%85">Parte 6: Transacciones y ROLLBACK Automático ✅</h3>
+<p><strong>Objetivo:</strong> Demostrar el comportamiento de transacciones sin COMMIT</p>
+<p><strong>Experimento:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Crear tabla temporal</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> DEPARTMENTS2 <span class="hljs-keyword">AS</span> <span class="hljs-keyword">SELECT</span> * <span class="hljs-keyword">FROM</span> DEPARTMENTS <span class="hljs-keyword">WHERE</span> <span class="hljs-number">1</span>=<span class="hljs-number">0</span>;
+
+<span class="hljs-comment">-- Insertar 3 registros</span>
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1000</span>, <span class="hljs-string">'Desarrollo Web'</span>, <span class="hljs-number">100</span>, <span class="hljs-number">1700</span>);
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1001</span>, <span class="hljs-string">'Ciberseguridad'</span>, <span class="hljs-number">101</span>, <span class="hljs-number">1700</span>);
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1002</span>, <span class="hljs-string">'IA'</span>, <span class="hljs-number">102</span>, <span class="hljs-number">1700</span>);
+
+<span class="hljs-comment">-- Consultar (3 filas visibles)</span>
+<span class="hljs-keyword">SELECT</span> * <span class="hljs-keyword">FROM</span> DEPARTMENTS2;
+
+<span class="hljs-comment">-- Desconectar SIN COMMIT</span>
+<span class="hljs-comment">-- [Cerrar sesión]</span>
+
+<span class="hljs-comment">-- Reconectar y consultar</span>
+<span class="hljs-keyword">SELECT</span> * <span class="hljs-keyword">FROM</span> DEPARTMENTS2; <span class="hljs-comment">-- 0 filas (ROLLBACK automático)</span>
+</div></code></pre>
+<p><strong>Resultado:</strong> Oracle ejecuta ROLLBACK automático al cerrar sesión sin COMMIT</p>
+<hr>
+<h3 id="parte-7-bloque-plsql-con-transacci%C3%B3n-%E2%9C%85">Parte 7: Bloque PL/SQL con Transacción ✅</h3>
+<p><strong>Objetivo:</strong> Implementar control transaccional con marcas de tiempo</p>
+<p><strong>Bloque ejecutado:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">SET</span> SERVEROUTPUT <span class="hljs-keyword">ON</span>;
+
+<span class="hljs-keyword">DECLARE</span>
+    v_inicio <span class="hljs-built_in">TIMESTAMP</span>;
+    v_fin TIMESTAMP;
+<span class="hljs-keyword">BEGIN</span>
+    v_inicio := SYSTIMESTAMP;
+    DBMS_OUTPUT.PUT_LINE('INICIO: ' || v_inicio);
+
+    <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">2000</span>, <span class="hljs-string">'Big Data'</span>, <span class="hljs-number">100</span>, <span class="hljs-number">1700</span>);
+    <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">2001</span>, <span class="hljs-string">'Cloud Computing'</span>, <span class="hljs-number">101</span>, <span class="hljs-number">1700</span>);
+    <span class="hljs-keyword">UPDATE</span> DEPARTMENTS2 <span class="hljs-keyword">SET</span> DEPARTMENT_NAME = <span class="hljs-string">'Big Data Analytics'</span>
+    <span class="hljs-keyword">WHERE</span> DEPARTMENT_ID = <span class="hljs-number">2000</span>;
+
+    <span class="hljs-keyword">COMMIT</span>;
+
+    v_fin := SYSTIMESTAMP;
+    DBMS_OUTPUT.PUT_LINE('FIN: ' || v_fin);
+    DBMS_OUTPUT.PUT_LINE('Duración: ' ||
+        EXTRACT(SECOND FROM (v_fin - v_inicio)) || ' segundos');
+EXCEPTION
+    WHEN OTHERS THEN
+        <span class="hljs-keyword">ROLLBACK</span>;
+        DBMS_OUTPUT.PUT_LINE('ERROR: ' || SQLERRM);
+<span class="hljs-keyword">END</span>;
+/
+</div></code></pre>
+<p><strong>Resultado:</strong> ✅ Transacción completada en 0.004 segundos</p>
+<hr>
+<h3 id="parte-8-ejemplos-de-rollback-%E2%9C%85">Parte 8: Ejemplos de ROLLBACK ✅</h3>
+<p><strong>Objetivo:</strong> Demostrar diferentes técnicas de rollback</p>
+<h4 id="ejemplo-1-rollback-simple">Ejemplo 1: ROLLBACK Simple</h4>
+<pre class="hljs"><code><div><span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">3000</span>, <span class="hljs-string">'Temporal'</span>, <span class="hljs-number">100</span>, <span class="hljs-number">1700</span>);
+<span class="hljs-keyword">ROLLBACK</span>; <span class="hljs-comment">-- Deshace el INSERT</span>
+</div></code></pre>
+<h4 id="ejemplo-2-savepoint-y-rollback-parcial">Ejemplo 2: SAVEPOINT y ROLLBACK Parcial</h4>
+<pre class="hljs"><code><div><span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">3001</span>, <span class="hljs-string">'DevOps'</span>, <span class="hljs-number">100</span>, <span class="hljs-number">1700</span>);
+<span class="hljs-keyword">SAVEPOINT</span> sp1;
+
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">3002</span>, <span class="hljs-string">'QA Testing'</span>, <span class="hljs-number">101</span>, <span class="hljs-number">1700</span>);
+<span class="hljs-keyword">SAVEPOINT</span> sp2;
+
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">3003</span>, <span class="hljs-string">'Data Science'</span>, <span class="hljs-number">102</span>, <span class="hljs-number">1700</span>);
+
+<span class="hljs-keyword">ROLLBACK</span> <span class="hljs-keyword">TO</span> <span class="hljs-keyword">SAVEPOINT</span> sp2; <span class="hljs-comment">-- Solo deshace Data Science</span>
+<span class="hljs-keyword">COMMIT</span>; <span class="hljs-comment">-- Guarda DevOps y QA Testing</span>
+</div></code></pre>
+<h4 id="ejemplo-3-manejo-de-errores-con-rollback-autom%C3%A1tico">Ejemplo 3: Manejo de Errores con ROLLBACK Automático</h4>
+<pre class="hljs"><code><div><span class="hljs-keyword">DECLARE</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">5000</span>, <span class="hljs-string">'Blockchain'</span>, <span class="hljs-number">100</span>, <span class="hljs-number">1700</span>);
+    <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">5001</span>, <span class="hljs-string">'IoT'</span>, <span class="hljs-number">101</span>, <span class="hljs-number">1700</span>);
+    <span class="hljs-comment">-- Error: ID muy grande</span>
+    <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> DEPARTMENTS2 <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">99999</span>, <span class="hljs-string">'Error'</span>, <span class="hljs-number">102</span>, <span class="hljs-number">1700</span>);
+    <span class="hljs-keyword">COMMIT</span>;
+EXCEPTION
+    WHEN OTHERS THEN
+        <span class="hljs-keyword">ROLLBACK</span>; <span class="hljs-comment">-- Deshace TODAS las operaciones</span>
+<span class="hljs-keyword">END</span>;
+/
+</div></code></pre>
+<p><strong>Resultado:</strong> Error ORA-01438 → ROLLBACK automático → 0 filas insertadas</p>
+<hr>
+<h3 id="parte-9-archivos-redo-log-%E2%9C%85">Parte 9: Archivos REDO LOG ✅</h3>
+<p><strong>Objetivo:</strong> Comprender el rol de REDO LOG en recuperación</p>
+<p><strong>Consultas intentadas:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Intentar consultar V$LOG (requiere DBA)</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">group</span><span class="hljs-comment">#, sequence#, status FROM v$log;</span>
+<span class="hljs-comment">-- ORA-00942: tabla o vista no existe</span>
+
+<span class="hljs-comment">-- Verificar usuario</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">user</span> <span class="hljs-keyword">FROM</span> dual; <span class="hljs-comment">-- HR (sin privilegios DBA)</span>
+
+<span class="hljs-comment">-- Intentar ARCHIVE LOG LIST</span>
+ARCHIVE LOG LIST;
+<span class="hljs-comment">-- ORA-01031: Privilegios insuficientes</span>
+</div></code></pre>
+<p><strong>Aprendizaje:</strong> El usuario HR no tiene acceso a vistas del sistema</p>
+<p><strong>Documentación teórica:</strong></p>
+<ul>
+<li><strong>NOARCHIVELOG:</strong> Sin archivado, solo recuperación hasta último backup</li>
+<li><strong>ARCHIVELOG:</strong> Con archivado, recuperación completa (PITR)</li>
+<li><strong>REDO LOG:</strong> Garantiza durabilidad (ACID) y recuperación ante fallos</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%8A-resultados-obtenidos">📊 Resultados Obtenidos</h2>
+<h3 id="m%C3%A9tricas-del-ejercicio">Métricas del Ejercicio</h3>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tablas analizadas</strong></td>
+<td>2 (EMPLOYEES, DEPARTMENTS)</td>
+</tr>
+<tr>
+<td><strong>Índices identificados</strong></td>
+<td>8 (6 + 2)</td>
+</tr>
+<tr>
+<td><strong>Restricciones analizadas</strong></td>
+<td>14 (10 + 4)</td>
+</tr>
+<tr>
+<td><strong>Restricciones desactivadas</strong></td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Datos inválidos insertados</strong></td>
+<td>4 registros</td>
+</tr>
+<tr>
+<td><strong>Errores documentados</strong></td>
+<td>3 (ORA-02297, ORA-02293, ORA-02270)</td>
+</tr>
+<tr>
+<td><strong>Bloques PL/SQL ejecutados</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Transacciones probadas</strong></td>
+<td>6 escenarios</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hallazgos-importantes">Hallazgos Importantes</h3>
+<h4 id="%E2%9C%85-sobre-%C3%ADndices">✅ Sobre Índices</h4>
+<ul>
+<li>Oracle crea automáticamente índices para PKs y UKs</li>
+<li>Los índices sobre FKs mejoran JOINs</li>
+<li>El índice compuesto <code>EMP_NAME_IX</code> optimiza búsquedas por nombre</li>
+</ul>
+<h4 id="%E2%9C%85-sobre-restricciones">✅ Sobre Restricciones</h4>
+<ul>
+<li>CASCADE es obligatorio para PKs con FKs dependientes</li>
+<li>El orden de reactivación importa: PKs → UKs → FKs</li>
+<li>No se pueden reactivar con datos inválidos presentes</li>
+</ul>
+<h4 id="%E2%9C%85-sobre-transacciones">✅ Sobre Transacciones</h4>
+<ul>
+<li>Sin COMMIT, los cambios se pierden al cerrar sesión</li>
+<li>SAVEPOINT permite rollbacks parciales</li>
+<li>Los bloques EXCEPTION ejecutan ROLLBACK automático</li>
+</ul>
+<h4 id="%E2%9C%85-sobre-redo-log">✅ Sobre REDO LOG</h4>
+<ul>
+<li>Garantizan durabilidad de transacciones confirmadas</li>
+<li>ARCHIVELOG es obligatorio en producción</li>
+<li>Sin REDO no hay recuperación ante fallos</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%92%A1-conclusiones-clave">💡 Conclusiones Clave</h2>
+<h3 id="1-integridad-referencial">1. Integridad Referencial</h3>
+<blockquote>
+<p>Las restricciones son la primera línea de defensa contra datos inconsistentes. Desactivarlas solo debe hacerse en escenarios controlados como ETL.</p>
+</blockquote>
+<h3 id="2-dependencias-entre-objetos">2. Dependencias entre Objetos</h3>
+<blockquote>
+<p>Comprender las relaciones entre PKs y FKs es crucial antes de realizar operaciones DDL. La cláusula CASCADE maneja estas dependencias automáticamente.</p>
+</blockquote>
+<h3 id="3-modelo-acid">3. Modelo ACID</h3>
+<blockquote>
+<p>Oracle implementa estrictamente ACID. Las transacciones sin COMMIT se pierden, garantizando consistencia incluso ante fallos inesperados.</p>
+</blockquote>
+<h3 id="4-programaci%C3%B3n-defensiva">4. Programación Defensiva</h3>
+<blockquote>
+<p>Los bloques PL/SQL con EXCEPTION y ROLLBACK son esenciales para mantener la integridad en procesos complejos.</p>
+</blockquote>
+<h3 id="5-recuperaci%C3%B3n-ante-fallos">5. Recuperación ante Fallos</h3>
+<blockquote>
+<p>Los archivos REDO LOG son el corazón de la recuperación. Sin ellos, Oracle no puede garantizar durabilidad.</p>
+</blockquote>
+<hr>
+<h2 id="%F0%9F%9A%80-c%C3%B3mo-ejecutar">🚀 Cómo Ejecutar</h2>
+<h3 id="paso-1-preparaci%C3%B3n-del-entorno">Paso 1: Preparación del Entorno</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">-- 1. Abrir Oracle SQL Developer</span>
+<span class="hljs-comment">-- 2. Crear conexión HR</span>
+Usuario: hr
+Contraseña: hr
+Host: localhost
+Puerto: 1521
+SID: XE
+
+<span class="hljs-comment">-- 3. Probar conexión</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">user</span>, TO_CHAR(<span class="hljs-keyword">SYSDATE</span>, <span class="hljs-string">'DD/MM/YYYY HH24:MI:SS'</span>) <span class="hljs-keyword">FROM</span> dual;
+</div></code></pre>
+<h3 id="paso-2-ejecutar-scripts-en-orden">Paso 2: Ejecutar Scripts en Orden</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># Orden de ejecución recomendado</span>
+scripts/01_consulta_indices.sql
+scripts/02_consulta_restricciones.sql
+scripts/03_desactivar_restricciones.sql
+scripts/04_insertar_datos_invalidos.sql
+scripts/05_reactivar_restricciones.sql
+scripts/06_transacciones_departments2.sql
+scripts/07_bloque_plsql_transaccion.sql
+scripts/08_ejemplos_rollback.sql
+scripts/09_consultas_redo.sql
+</div></code></pre>
+<h3 id="paso-3-habilitar-dbmsoutput-para-parte-7">Paso 3: Habilitar DBMS_OUTPUT (para Parte 7)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">-- En SQL Developer:</span>
+<span class="hljs-comment">-- View → Dbms Output → Clic en "+" → Seleccionar HR → OK</span>
+
+<span class="hljs-keyword">SET</span> SERVEROUTPUT <span class="hljs-keyword">ON</span>;
+</div></code></pre>
+<h3 id="paso-4-tomar-capturas-de-pantalla">Paso 4: Tomar Capturas de Pantalla</h3>
+<ul>
+<li>Resultado de cada consulta</li>
+<li>Errores obtenidos (ORA-XXXXX)</li>
+<li>Salida de DBMS_OUTPUT</li>
+<li>Verificaciones de estado</li>
+</ul>
+<h3 id="paso-5-limpieza-opcional">Paso 5: Limpieza (Opcional)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Eliminar tabla temporal</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> DEPARTMENTS2 <span class="hljs-keyword">PURGE</span>;
+
+<span class="hljs-comment">-- Verificar que restricciones estén activas</span>
+<span class="hljs-keyword">SELECT</span> constraint_name, <span class="hljs-keyword">status</span>
+<span class="hljs-keyword">FROM</span> user_constraints
+<span class="hljs-keyword">WHERE</span> table_name <span class="hljs-keyword">IN</span> (<span class="hljs-string">'EMPLOYEES'</span>, <span class="hljs-string">'DEPARTMENTS'</span>);
+</div></code></pre>
+<hr>
+<h2 id="%E2%9A%A0%EF%B8%8F-advertencias-y-buenas-pr%C3%A1cticas">⚠️ Advertencias y Buenas Prácticas</h2>
+<h3 id="%E2%9D%8C-no-hacer">❌ NO Hacer</h3>
+<ul>
+<li>❌ NO desactivar restricciones en producción sin plan de contingencia</li>
+<li>❌ NO cerrar sesión sin hacer COMMIT de cambios importantes</li>
+<li>❌ NO ejecutar scripts sin leer y entender el código primero</li>
+<li>❌ NO intentar ejecutar con usuario SYSTEM o SYS (innecesario)</li>
+</ul>
+<h3 id="%E2%9C%85-s%C3%AD-hacer">✅ Sí Hacer</h3>
+<ul>
+<li>✅ Hacer backup antes de desactivar restricciones</li>
+<li>✅ Documentar cada paso con capturas</li>
+<li>✅ Usar transacciones explícitas en procesos complejos</li>
+<li>✅ Verificar estado de restricciones después de reactivar</li>
+<li>✅ Usar bloques EXCEPTION en PL/SQL</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%90%9B-soluci%C3%B3n-de-problemas-comunes">🐛 Solución de Problemas Comunes</h2>
+<h3 id="error-ora-00942-tabla-o-vista-no-existe">Error: ORA-00942 (tabla o vista no existe)</h3>
+<pre class="hljs"><code><div>Causa: Intentar consultar vistas V$ sin privilegios DBA
+Solución: Es normal con usuario HR. Documentar teóricamente.
+</div></code></pre>
+<h3 id="error-ora-02297-no-se-puede-desactivar---dependencias">Error: ORA-02297 (no se puede desactivar - dependencias)</h3>
+<pre class="hljs"><code><div>Causa: Intentar desactivar PK sin CASCADE
+Solución: Agregar CASCADE al comando ALTER TABLE
+</div></code></pre>
+<h3 id="error-ora-02293-no-se-puede-validar---restricci%C3%B3n-violada">Error: ORA-02293 (no se puede validar - restricción violada)</h3>
+<pre class="hljs"><code><div>Causa: Intentar reactivar restricción con datos inválidos
+Solución: Limpiar datos inválidos primero con DELETE
+</div></code></pre>
+<h3 id="error-ora-00905-falta-palabra-clave">Error: ORA-00905 (falta palabra clave)</h3>
+<pre class="hljs"><code><div>Causa: Orden incorrecto de CASCADE en ALTER TABLE
+Correcto: ALTER TABLE ... DISABLE CONSTRAINT ... CASCADE;
+Incorrecto: ALTER TABLE ... DISABLE CASCADE CONSTRAINT ...;
+</div></code></pre>
+<h3 id="variables-de-sustituci%C3%B3n">Variables de sustitución (&amp;)</h3>
+<pre class="hljs"><code><div>Problema: Oracle pide valor para &amp;AI en &quot;ML &amp; AI&quot;
+Solución: SET DEFINE OFF; antes del código
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%9A-referencias">📚 Referencias</h2>
+<h3 id="documentaci%C3%B3n-oficial-oracle-11g">Documentación Oficial Oracle 11g</h3>
+<ul>
+<li><a href="https://docs.oracle.com/cd/E11882_01/server.112/e25494/toc.htm">Oracle Database 11g Administrator's Guide</a></li>
+<li><a href="https://docs.oracle.com/cd/E11882_01/server.112/e41084/toc.htm">Oracle Database 11g SQL Language Reference</a></li>
+<li><a href="https://docs.oracle.com/cd/E11882_01/appdev.112/e25519/toc.htm">Oracle Database 11g PL/SQL Language Reference</a></li>
+<li><a href="https://docs.oracle.com/cd/E11882_01/backup.112/e10642/toc.htm">Oracle Database 11g Backup and Recovery User's Guide</a></li>
+</ul>
+<h3 id="libros-recomendados">Libros Recomendados</h3>
+<ul>
+<li>Feuerstein, S., &amp; Pribyl, B. (2014). <em>Oracle PL/SQL Programming</em> (6.ª ed.). O'Reilly Media.</li>
+<li>Ramakrishnan, R., &amp; Gehrke, J. (2019). <em>Database Management Systems</em> (3.ª ed.). McGraw-Hill.</li>
+<li>Date, C. J. (2019). <em>An Introduction to Database Systems</em> (8.ª ed.). Pearson.</li>
+<li>Silberschatz, A., et al. (2019). <em>Database System Concepts</em> (7.ª ed.). McGraw-Hill.</li>
+</ul>
+<h3 id="recursos-online">Recursos Online</h3>
+<ul>
+<li><a href="https://livesql.oracle.com/">Oracle Live SQL</a></li>
+<li><a href="https://stackoverflow.com/questions/tagged/oracle">Stack Overflow - Oracle Tag</a></li>
+<li><a href="https://asktom.oracle.com/">AskTOM - Oracle Q&amp;A</a></li>
+</ul>
+<hr>
+<h2 id="%F0%9F%91%A4-autor">👤 Autor</h2>
+<p><strong>[Alejandro De Mendoza]</strong><br>
+Ingeniería Informática<br>
+UNIR
+Bases de Datos - 2025</p>
+<p><strong>Profesor:</strong> Ing. Deivis Eduard Ramírez Martínez</p>
+<hr>
+<h2 id="%F0%9F%93%84-licencia">📄 Licencia</h2>
+<p>Este proyecto es material académico desarrollado con fines educativos.</p>
+<hr>
+<h2 id="%F0%9F%93%9E-contacto">📞 Contacto</h2>
+<p>¿Dudas o sugerencias? Contacta a través de:</p>
+<ul>
+<li>Email: [alekool83@gmail.com]</li>
+<li>GitHub: [AlejoTechEngineer]</li>
+</ul>
+<hr>
+<p><strong>Última actualización:</strong> Noviembre 2025</p>
+<hr>
+<h2 id="%F0%9F%8E%93-agradecimientos">🎓 Agradecimientos</h2>
+<ul>
+<li>Al profesor Ing. Deivis Eduard Ramírez Martínez por su guía y enseñanza</li>
+<li>A Oracle Corporation por proporcionar el esquema HR de ejemplo</li>
+<li>A la comunidad de Stack Overflow por su apoyo continuo</li>
+</ul>
+<hr>
+<p><em>&quot;La integridad de los datos es la base de la confianza en los sistemas de información.&quot;</em></p>
+
+</body>
+</html>
