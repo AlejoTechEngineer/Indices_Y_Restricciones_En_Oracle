@@ -19,6 +19,22 @@ Proyecto de desarrollo propio realizado por **Alejandro De Mendoza** como parte 
 
 ---
 
+## Arquitectura
+
+```mermaid
+flowchart TD
+    A[Base de datos HR - Oracle] --> B[HR_Connection.sql - Conexion y consultas]
+    B --> C{Consulta sobre}
+    C --> D[Indices tabla EMPLOYEES - user_indexes + user_ind_columns]
+    C --> E[Indices tabla DEPARTMENTS - user_indexes + user_ind_columns]
+    C --> F[Restricciones EMPLOYEES - user_constraints]
+    C --> G[Restricciones DEPARTMENTS - user_constraints]
+    D & E --> H[Tipos: B-TREE - UNIQUE - NORMAL - BITMAP]
+    F & G --> I[ALTER TABLE DISABLE EMP_DEPT_FK / EMP_JOB_FK]
+    H & I --> J[Analisis de indice y rendimiento]
+    J --> K[Informe PDF + DOCX]
+```
+
 ## Autor
 
 **Alejandro De Mendoza**  
